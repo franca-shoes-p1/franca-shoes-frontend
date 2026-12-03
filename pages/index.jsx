@@ -1,16 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
-import SiteLayout, { EMAIL } from '../lib/SiteLayout';
-import { proximos } from '../lib/agenda';
-import SimuladorModa from '../lib/SimuladorModa';
-import IconeProduto from '../lib/IconeProduto';
-import s from '../styles/site.module.css';
-import OfertaPlano from '../lib/OfertaPlano';
+import React, { useEffect } from 'react';
+import Head from 'next/head';
 
-const CANAL = 'https://www.youtube.com/@RicardoBello-o6v/streams';
+/* Página inicial: Igreja e comunidade. A home anterior (loja) está em /loja-moda. */
 
-/* Links antigos que apontavam para partes da home anterior. */
+/* Links antigos que apontavam para partes de homes anteriores. */
 const ANTIGOS = {
+  '#agenda': '/loja-moda#agenda',
   '#calcados': '/loja-de-calcados-pronta',
   '#video': '/loja-de-calcados-pronta#video',
   '#recebe': '/loja-de-calcados-pronta#recebe',
@@ -20,120 +15,44 @@ const ANTIGOS = {
   '#campanha': '/campanha',
   '#atendente': '/atendente',
   '#construcao': '/construcao',
-  '#comunidade': '/inicio-2#comunidade',
 };
 
-const PLANOS = [
-  ['🚀', 'Começar Vendendo', 'Você escolhe na live, eu adianto a compra e o valor volta para mim na venda. Com limite, prazo e mensalidade.'],
-  ['🏬', 'Loja Abastecida', 'Você tem a sua loja, escolhe os produtos e eu guardo o estoque e entrego ao seu cliente.'],
-  ['🔁', 'Revenda', 'Você compra de mim e revende do seu jeito.'],
-  ['🙏', 'Membro', 'Para uso próprio, no grupo da igreja, com produto pelo preço do fornecedor.'],
-];
-const PASSOS = [
-  ['Live', 'Mostro os produtos ao vivo.'],
-  ['Escolha', 'Você escolhe o que quer.'],
-  ['Pagamento', 'Até o fim da pausa, no horário avisado.'],
-  ['Compra', 'Eu compro e confiro.'],
-  ['Entrega', 'Conforme o seu plano.'],
-];
+const TITULO = 'Igreja Eco · Igreja Evangelho dos Pobres dos Alimentos Sagrados';
+const DESCRICAO = 'Comunhão cristã, aprendizado e trabalho em conjunto para construir uma comunidade na zona rural.';
 
-const dataBr = (d) => d.split('-').reverse().join('/');
+const CONTEUDO = `<div style="font-family:'Source Sans 3',sans-serif;font-size:17px;line-height:1.5;color:#17241c;background:#f4f6ef">
+<header style="background:#1f4a32;padding:12px 24px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px"><span style="color:#fff;font:700 22px Bitter,serif">Igreja Eco</span><nav style="display:flex;flex-wrap:wrap;gap:20px"><a href="#comunidade" style="color:#fff;text-decoration:none;padding:12px 4px">Comunidade</a><a href="#ministerios" style="color:#fff;text-decoration:none;padding:12px 4px">Ministérios</a><a href="#obra" style="color:#fff;text-decoration:none;padding:12px 4px">Obra rural</a><a href="#apoie" style="color:#fff;text-decoration:none;padding:12px 4px">Loja e curso</a><a href="#contato" style="color:#fff;text-decoration:none;padding:12px 4px">Contato</a></nav></div></header>
+<section style="background:#1f4a32;color:#fff;padding:72px 24px 88px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px"><span style="color:#e8b04b;font-weight:700">Comunidade em formação</span><h1 style="margin:0;max-width:820px;font:700 clamp(34px,5vw,56px)/1.12 Bitter,serif">Igreja Evangelho dos Pobres dos Alimentos Sagrados</h1><p style="margin:0;max-width:620px;font-size:20px;color:#dbe7dc">Comunhão cristã, aprendizado e trabalho em conjunto para construir, passo a passo, uma comunidade com alimentação e alojamento na zona rural.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://wa.me/5516991543663" style="display:inline-block;padding:14px 24px;border-radius:6px;background:#e8b04b;color:#17241c;border:2px solid #e8b04b;font-weight:700;text-decoration:none">Quero participar</a><a href="#comunidade" style="display:inline-block;padding:14px 24px;border-radius:6px;background:#1f4a32;color:#fff;border:2px solid #fff;font-weight:700;text-decoration:none">Conhecer o projeto</a></div></div></section>
+<section id="comunidade" style="background:#f4f6ef;padding:64px 24px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px"><div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font:700 34px/1.2 Bitter,serif">Como a comunidade funciona</h2><p style="margin:0;max-width:680px;color:#47564c">Começamos pela internet e avançamos para o campo conforme o grupo cresce.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px"><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Comunhão</h3><p style="margin:0;color:#47564c">Encontros on-line, lives e grupos no WhatsApp e no Telegram.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Aprendizado</h3><p style="margin:0;color:#47564c">Curso de sobrevivência na zona rural para grupos, igrejas e cooperativas.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Trabalho</h3><p style="margin:0;color:#47564c">Cada pessoa participa em uma atividade, no ritmo que puder.</p></div></div></div></section>
+<section id="ministerios" style="background:#e6ecdf;padding:64px 24px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px"><div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font:700 34px/1.2 Bitter,serif">Ministérios</h2><p style="margin:0;max-width:680px;color:#47564c">Escolha onde você quer servir.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px"><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Palavra e acolhimento</h3><p style="margin:0;color:#47564c">Receber, ouvir e orientar quem chega.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Comunicação e tecnologia</h3><p style="margin:0;color:#47564c">Site, canal, lives e atendimento.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Comércio e serviços</h3><p style="margin:0;color:#47564c">Loja e serviços digitais.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Ensino</h3><p style="margin:0;color:#47564c">Aulas e material do curso.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Alimentação</h3><p style="margin:0;color:#47564c">Preparo e produção de alimentos.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Obras e alojamento</h3><p style="margin:0;color:#47564c">Planejar e construir os espaços.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Logística</h3><p style="margin:0;color:#47564c">Transporte, compras e entregas.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Assistência</h3><p style="margin:0;color:#47564c">Cuidado com as pessoas da comunidade.</p></div></div></div></section>
+<section id="obra" style="background:#f4f6ef;padding:64px 24px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px"><div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font:700 34px/1.2 Bitter,serif">Caminho até a obra rural</h2><p style="margin:0;max-width:680px;color:#47564c">Cada etapa só começa quando a anterior estiver firme.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px"><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">1. Fundar</h3><p style="margin:0;color:#47564c">Declaração de fé, organização e registro.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">2. Reunir</h3><p style="margin:0;color:#47564c">Primeiros membros e grupos de atividade.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">3. Sustentar</h3><p style="margin:0;color:#47564c">Recursos com contas claras.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">4. Buscar a terra</h3><p style="margin:0;color:#47564c">Parceiro rural e vivências de teste.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">5. Construir</h3><p style="margin:0;color:#47564c">Alimentação, alojamento e logística.</p></div></div></div></section>
+<section id="apoie" style="background:#e6ecdf;padding:64px 24px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px"><div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font:700 34px/1.2 Bitter,serif">Loja e curso</h2><p style="margin:0;max-width:680px;color:#47564c">Atividades ligadas ao projeto.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px"><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Loja de Moda e Lembranças</h3><p style="margin:0;color:#47564c">Compras no Brás e em comércios do Brasil para revenda. Em pré-lançamento. <a href="/loja-moda" style="font-weight:700">Ver a loja</a></p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Curso de sobrevivência rural</h3><p style="margin:0;color:#47564c">Formatos planejados: on-line, fim de semana e imersão de 15 dias. <a href="https://wa.me/5516991543663" style="font-weight:700">Tenho interesse</a></p></div></div></div></section>
+<section id="contato" style="background:#e8b04b;padding:56px 24px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px"><h2 style="margin:0;font:700 34px/1.2 Bitter,serif">Venha conversar</h2><p style="margin:0;max-width:640px">Conte quem você é e em qual ministério gostaria de ajudar.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://wa.me/5516991543663" style="display:inline-block;padding:14px 24px;border-radius:6px;background:#1f4a32;color:#fff;border:2px solid #1f4a32;font-weight:700;text-decoration:none">Chamar no WhatsApp</a><a href="mailto:ricardobelo1973@gmail.com" style="display:inline-block;padding:14px 24px;border-radius:6px;background:#e8b04b;color:#17241c;border:2px solid #17241c;font-weight:700;text-decoration:none">Enviar e-mail</a></div></div></section>
+<footer style="background:#17241c;color:#dbe7dc;padding:32px 24px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:8px"><p style="margin:0">Igreja em formação, ainda sem registro e sem CNPJ.</p><p style="margin:0"><a href="/projetos" style="color:#e8b04b">Todos os projetos</a> · <a href="/loja-moda" style="color:#e8b04b">Loja de Moda e Lembranças</a> · <a href="/catalogo" style="color:#e8b04b">Catálogo</a> · <a href="/portal" style="color:#e8b04b">Portal</a> · <a href="/calcados/politicas" style="color:#e8b04b">Políticas da loja de calçados</a></p></div></footer>
+</div>`;
 
 export default function Home() {
-  const { 0: eventos, 1: setEventos } = useState([]);
-
   useEffect(() => {
     const destino = ANTIGOS[window.location.hash];
     if (destino) window.location.replace(destino);
-    setEventos(proximos());
   }, []);
 
   return (
-    <SiteLayout faixa descricao="Roupas, calçados, bolsas, cintos, carteiras e suvenires escolhidos ao vivo, direto dos fornecedores.">
-      <section className={s.hero}>
-        <div className={`${s.contido} ${s.heroGrade}`}>
-          <div>
-          <span className={s.selinho}>Pré-lançamento</span>
-          <h1>Loja de Moda e Lembranças</h1>
-          <p>Compre no Brás e nos principais comércios do Brasil sem sair de casa, para revender onde quiser.</p>
-          <div className={s.acoes}>
-            <Link href="/moda/participar" className={s.botao}>Quero participar</Link>
-            <Link href="/moda" className={s.contorno}>Conhecer o projeto</Link>
-          </div>
-          </div>
-          <SimuladorModa />
-        </div>
-      </section>
-
-      <OfertaPlano />
-
-      <section id="agenda" className={s.secao}>
-        <div className={s.contido}>
-          <h2>Próximos eventos</h2>
-          {eventos.length === 0 ? (
-            <p className={s.vazio}>📅 As próximas datas serão anunciadas aqui. <a href={CANAL} target="_blank" rel="noopener noreferrer">Ver o canal das lives</a></p>
-          ) : (
-            <div className={s.grade}>
-              {eventos.map((e) => (
-                <article key={`${e.data}${e.hora}`} className={s.cartao}>
-                  <span className={s.etiqueta}>{e.tipo}</span>
-                  <h3>{dataBr(e.data)} às {e.hora}</h3>
-                  <p>{e.local}</p>
-                  <a href={e.link || CANAL} target="_blank" rel="noopener noreferrer">Acompanhar →</a>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section className={`${s.secao} ${s.clara}`}>
-        <div className={s.contido}>
-          <h2>Formas de participar</h2>
-          <div className={s.grade}>
-            {PLANOS.map(([e, t, p]) => (
-              <article key={t} className={s.cartao}>
-                <span className={s.emoji} aria-hidden="true">{e}</span>
-                <h3>{t}</h3>
-                <p>{p}</p>
-              </article>
-            ))}
-          </div>
-          <p><Link href="/moda/planos">Ver detalhes dos planos →</Link></p>
-        </div>
-      </section>
-
-      <section className={s.secao}>
-        <div className={s.contido}>
-          <h2>Como funciona</h2>
-          <ol className={s.passos}>
-            {PASSOS.map(([t, p]) => (<li key={t}><b>{t}</b><span>{p}</span></li>))}
-          </ol>
-          <p><Link href="/moda/como-funciona">Ver o passo a passo completo →</Link></p>
-        </div>
-      </section>
-
-      <section className={`${s.secao} ${s.clara}`}>
-        <div className={s.contido}>
-          <h2>O que vamos oferecer</h2>
-          <div className={s.categorias}>
-            {[['roupas', 'Roupas'], ['calcados', 'Calçados'], ['acessorios', 'Acessórios', 'Bolsas, cintos e carteiras'], ['suvenires', 'Suvenires']].map(([id, t, d]) => (
-              <div key={t}><span aria-hidden="true"><IconeProduto id={id} tamanho={56} /></span>{t}{d && <small style={{ display: 'block', fontWeight: 400, fontSize: 13 }}>{d}</small>}</div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="contato" className={s.secao}>
-        <div className={s.contido}>
-          <h2>Contato</h2>
-          <p>Quer marcar uma conversa online? Isso ainda não é um contrato nem uma compra.</p>
-          <div className={s.acoes}>
-            <Link href="/moda/participar" className={s.botao}>Como falar com a gente</Link>
-            <a href={`mailto:${EMAIL}`} className={s.contornoEscuro}>Enviar e-mail</a>
-          </div>
-        </div>
-      </section>
-    </SiteLayout>
+    <>
+      <Head>
+        <title>{TITULO}</title>
+        <meta name="description" content={DESCRICAO} />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta property="og:title" content={TITULO} />
+        <meta property="og:description" content={DESCRICAO} />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&family=Source+Sans+3:wght@400;700&display=swap" />
+      </Head>
+      <style jsx global>{`
+        html { scroll-behavior: smooth; }
+        body { background: #f4f6ef; }
+        .home-igreja a { color: #1f4a32; }
+      `}</style>
+      <div className="home-igreja" dangerouslySetInnerHTML={{ __html: CONTEUDO }} />
+    </>
   );
 }
