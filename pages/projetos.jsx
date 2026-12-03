@@ -27,7 +27,7 @@ const GRUPOS = [
   ]],
   ['comunidade', 'Comunidade e aprendizado', [
     ['🙏', 'Seja membro', 'Cadastro gratuito na igreja.', '/seja-membro'],
-    ['🕊️', 'Comunidade da Igreja', 'Conheça a comunidade.', '/inicio-2#comunidade'],
+    ['🕊️', 'Comunidade da Igreja', 'Conheça a comunidade.', '/#comunidade'],
     ['⛪', 'Manual da Igreja', 'Leia o manual.', '/manual-da-igreja'],
     ['📺', 'Canal no YouTube', 'Transmissões e vídeos.', 'https://www.youtube.com/@RicardoBello-o6v/streams'],
     ['📚', 'Livros e manuais', 'Capítulo grátis e tarefas práticas.', '/livros'],

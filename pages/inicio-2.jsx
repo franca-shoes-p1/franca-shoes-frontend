@@ -10,11 +10,9 @@ import AssistentesBanner from '../lib/AssistentesBanner';
 import CampanhaBanner from '../lib/CampanhaBanner';
 import AtendenteBanner from '../lib/AtendenteBanner';
 import ConstrucaoBanner from '../lib/ConstrucaoBanner';
-import MembroVitrine from '../lib/MembroVitrine';
 import VitrineFaixa from '../lib/VitrineFaixa';
 import AfiliadosBanner from '../lib/AfiliadosBanner';
 import FestaBanner from '../lib/FestaBanner';
-import IgrejaHero from '../lib/IgrejaHero';
 import ComercioVitrine from '../lib/ComercioVitrine';
 import SitesVitrine from '../lib/SitesVitrine';
 import RadarBanner from '../lib/RadarBanner';
@@ -222,8 +220,6 @@ export default function Home() {
         <CampanhaBanner />
         <VitrineFaixa />
         <ComercioVitrine />
-        <IgrejaHero />
-        <MembroVitrine />
         <AtelieBanner />
         <div id="livros"><LivrosBanner /></div>
         <OficinaHomeBanner />
