@@ -15,7 +15,8 @@ const PORTAS = [
 
 const GRUPOS = ['Estudo da Palavra', 'Horta e despensa', 'Cestas e partilha', 'Visita e cuidado', 'Vídeo e comunicação'];
 
-export default function MembroVitrine() {
+export default function MembroVitrine({ ocultar = [] }) {
+  const portas = PORTAS.filter((p) => !ocultar.includes(p.href));
   return (
     <section id="comunidade" className={s.banner} aria-label="Comunidade da Igreja">
       <span className={s.brilho1} aria-hidden="true" />
@@ -56,8 +57,8 @@ export default function MembroVitrine() {
           </div>
         </div>
 
-        <ul className={s.portas}>
-          {PORTAS.map((p) => (
+        <ul className={`${s.portas} ${portas.length === 4 ? s.duas : ''}`}>
+          {portas.map((p) => (
             <li key={p.t}>
               <Link href={p.href} className={`${s.porta} ${p.destaque ? s.portaDestaque : ''}`}>
                 <span className={s.portaIcone} aria-hidden="true">{p.e}</span>

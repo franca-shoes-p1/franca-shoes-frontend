@@ -6,7 +6,7 @@ import Redes from './Redes';
 const NEGOCIOS = [
   { e: '🧩', t: 'Ateliê Sob Medida', d: 'Sites e agentes de WhatsApp sob medida', href: '/atelie' },
   { e: '🛠️', t: 'Oficina Digital', d: 'Tarefas pelo celular, com Pontos', href: '/oficina' },
-  { e: '👟', t: 'Loja de Calçados Pronta', d: 'Sua loja online de calçados', href: '#calcados' },
+  { e: '👟', t: 'Loja de Calçados Pronta', d: 'Sua loja online de calçados', href: '/loja-de-calcados-pronta' },
   { e: '🏆', t: 'Clube de Fidelidade', d: 'Pontos que viram recompensas', href: '/fidelidade' },
   { e: '📚', t: 'Catálogo completo', d: '65 produtos e serviços', href: '/catalogo' },
 ];

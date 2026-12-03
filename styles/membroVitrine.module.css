@@ -60,7 +60,8 @@
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255, 217, 138, 0.6); } 70%, 100% { box-shadow: 0 0 0 10px rgba(255, 217, 138, 0); } }
 @keyframes flutua { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 
+.portas.duas { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 900px) { .topo { grid-template-columns: 1fr; gap: 28px; } .portas { grid-template-columns: repeat(2, 1fr); } .palco { min-height: 300px; } }
-@media (max-width: 560px) { .dentro { padding: 40px 16px; } .portas { grid-template-columns: 1fr; } .botao { width: 100%; text-align: center; } .c1 { right: -4px; } .c2 { left: -4px; } }
+@media (max-width: 560px) { .portas.duas { grid-template-columns: 1fr; } .dentro { padding: 40px 16px; } .portas { grid-template-columns: 1fr; } .botao { width: 100%; text-align: center; } .c1 { right: -4px; } .c2 { left: -4px; } }
 @media (prefers-reduced-motion: reduce) { .brilho1, .brilho2, .carteira, .c1, .c2, .pilula i { animation: none; } .porta, .botao, .seta { transition: none; } }
 .portaDestaque .portaTexto small { opacity: 1; color: #4a2f00; }
