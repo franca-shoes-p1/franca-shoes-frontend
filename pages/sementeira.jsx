@@ -40,7 +40,7 @@ export default function Sementeira() {
       <section className={`${s.secao} ${s.clara}`}>
         <div className={s.contido}>
           <h2>Primeira turma, em construção</h2>
-          <p>A igreja está em formação, sem registro e sem local físico. O material ainda não passou por revisão de um líder religioso nem de um técnico agrícola. Não há cobrança.</p>
+          <p>A igreja está em formação, sem registro e sem local físico. A comunidade está sendo planejada para o Amazonas, e os encontros on-line são abertos a quem mora em qualquer lugar. O material ainda não passou por revisão de um líder religioso nem de um técnico agrícola. Não há cobrança.</p>
           <p>Você é pastor, líder, professor, produtor ou técnico? Ajude a revisar.</p>
           <p><a href={REVISAR} target="_blank" rel="noopener noreferrer">Quero ajudar a revisar →</a></p>
           <p><Link href="/">← Voltar à página inicial</Link></p>
