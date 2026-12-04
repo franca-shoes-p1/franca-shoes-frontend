@@ -105,6 +105,7 @@ export default function TopoIgreja() {
           <p className={s.texto}>Comunhão cristã, aprendizado e trabalho em conjunto para construir, passo a passo, uma comunidade com alimentação e alojamento na zona rural do Amazonas.</p>
           <div className={s.acoes}>
             <a href="#contato" className={s.principal}>Quero participar</a>
+            <a href="/amazonas" className={s.contorno}>Moro no Amazonas</a>
             <a href="/sementeira" className={s.contorno}>Encontros gratuitos on-line</a>
           </div>
         </div>
