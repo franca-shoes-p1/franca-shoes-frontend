@@ -13,8 +13,8 @@ const PERGUNTAS = [
     r: 'O cadastro é gratuito e feito pelo celular. Uma pessoa responde pelo WhatsApp.', href: '/seja-membro', link: 'Fazer cadastro' },
   { id: 'custo', q: 'Preciso pagar?', chaves: ['pag', 'custo', 'custa', 'dízimo', 'dizimo', 'oferta', 'preço', 'grátis', 'gratis'],
     r: 'Ser membro e participar da Sementeira é gratuito. A igreja não pede dízimo nem oferta para ser membro.' },
-  { id: 'local', q: 'Onde fica a igreja?', chaves: ['onde', 'endereço', 'endereco', 'local', 'fica', 'cidade'],
-    r: 'A comunidade está em formação e ainda não temos local físico. Começamos pela internet.' },
+  { id: 'local', q: 'Onde fica a igreja?', chaves: ['onde', 'endereço', 'endereco', 'local', 'fica', 'cidade', 'amazon', 'município', 'municipio'],
+    r: 'A comunidade está sendo planejada para o Amazonas. O município ainda não foi escolhido e não temos local físico. Começamos pela internet.' },
   { id: 'escola', q: 'Quero aprender a cultivar', chaves: ['aprend', 'cultiv', 'escola', 'agro', 'estud'],
     r: 'Conheça a Escola de Agropecuária Ecológica.', href: '/escola', link: 'Ir para a Escola' },
 ];
@@ -100,9 +100,9 @@ export default function TopoIgreja() {
     <section className={s.topo}>
       <div className={s.dentro}>
         <div>
-          <span className={s.selo}>Comunidade em formação</span>
+          <span className={s.selo}>Comunidade em formação · Amazonas</span>
           <h1 className={s.titulo}>Igreja Evangelho dos Pobres dos Alimentos Sagrados</h1>
-          <p className={s.texto}>Comunhão cristã, aprendizado e trabalho em conjunto para construir, passo a passo, uma comunidade com alimentação e alojamento na zona rural.</p>
+          <p className={s.texto}>Comunhão cristã, aprendizado e trabalho em conjunto para construir, passo a passo, uma comunidade com alimentação e alojamento na zona rural do Amazonas.</p>
           <div className={s.acoes}>
             <a href="#contato" className={s.principal}>Quero participar</a>
             <a href="/sementeira" className={s.contorno}>Encontros gratuitos on-line</a>
