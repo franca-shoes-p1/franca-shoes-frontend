@@ -14,7 +14,7 @@ const PERGUNTAS = [
   { id: 'custo', q: 'Preciso pagar?', chaves: ['pag', 'custo', 'custa', 'dízimo', 'dizimo', 'oferta', 'preço', 'grátis', 'gratis'],
     r: 'Ser membro e participar da Sementeira é gratuito. A igreja não pede dízimo nem oferta para ser membro.' },
   { id: 'local', q: 'Onde fica a igreja?', chaves: ['onde', 'endereço', 'endereco', 'local', 'fica', 'cidade', 'amazon', 'município', 'municipio'],
-    r: 'A comunidade está sendo planejada para o Amazonas. O município ainda não foi escolhido e não temos local físico. Começamos pela internet.' },
+    r: 'A comunidade está sendo planejada para o Amazonas. O município ainda não foi escolhido e não temos local físico. Começamos pela internet.', href: '/amazonas', link: 'Moro no Amazonas' },
   { id: 'escola', q: 'Quero aprender a cultivar', chaves: ['aprend', 'cultiv', 'escola', 'agro', 'estud'],
     r: 'Conheça a Escola de Agropecuária Ecológica.', href: '/escola', link: 'Ir para a Escola' },
 ];
