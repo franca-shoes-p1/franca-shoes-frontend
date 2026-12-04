@@ -57,7 +57,7 @@ export default function Amazonas() {
             <label>Município onde mora<input style={campo} required maxLength={80} value={cidade} onChange={(e) => setCidade(e.target.value)} /></label>
             <label>Como quer participar<select style={campo} value={forma} onChange={(e) => setForma(e.target.value)}>{FORMAS.map((f) => <option key={f}>{f}</option>)}</select></label>
             <h3>Carta de participação comunitária</h3>
-            <ol style={{ maxWidth: 560, lineHeight: 1.6 }}>{CARTA.map((c) => <li key={c}>{c}</li>)}</ol>
+            <ol style={{ maxWidth: 560, lineHeight: 1.6, paddingLeft: 22 }}>{CARTA.map((c) => <li key={c}>{c}</li>)}</ol>
             <label style={{ display: 'flex', gap: 10, alignItems: 'center', margin: '12px 0 18px', fontWeight: 700 }}>
               <input type="checkbox" required checked={aceito} onChange={(e) => setAceito(e.target.checked)} style={{ width: 22, height: 22, flex: '0 0 auto' }} />Li e concordo
             </label>
