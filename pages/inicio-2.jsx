@@ -13,7 +13,6 @@ import ConstrucaoBanner from '../lib/ConstrucaoBanner';
 import VitrineFaixa from '../lib/VitrineFaixa';
 import AfiliadosBanner from '../lib/AfiliadosBanner';
 import FestaBanner from '../lib/FestaBanner';
-import ComercioVitrine from '../lib/ComercioVitrine';
 import SitesVitrine from '../lib/SitesVitrine';
 import RadarBanner from '../lib/RadarBanner';
 import EntregaBanner from '../lib/EntregaBanner';
@@ -219,7 +218,6 @@ export default function Home() {
         <ConstrucaoBanner />
         <CampanhaBanner />
         <VitrineFaixa />
-        <ComercioVitrine />
         <AtelieBanner />
         <div id="livros"><LivrosBanner /></div>
         <OficinaHomeBanner />
