@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import s from '../styles/comercioVitrine.module.css';
 import dados from '../public/comercio/products.json';
 
@@ -14,7 +14,7 @@ import dados from '../public/comercio/products.json';
 const CATEGORIAS_DESTAQUE = ['games', 'ferramentas', 'celulares', 'moda'];
 
 function escolher(lista) {
-  const validos = (lista || []).filter((p) => p && p.nome && p.imagem && p.link && !p.liberaEm);
+  const validos = (lista || []).filter((p) => p && p.nome && p.imagem && p.link);
   const achados = [];
   CATEGORIAS_DESTAQUE.forEach((cat) => {
     const p = validos.find((x) => x.categoria === cat);
@@ -29,7 +29,7 @@ function escolher(lista) {
 
 // Resumo calculado do products.json: totais, data e as 5 categorias com mais produtos.
 function resumir(d) {
-  const lista = ((d && d.produtos) || []).filter((p) => !p.liberaEm);
+  const lista = (d && d.produtos) || [];
   const cats = ((d && d.categorias) || [])
     .map((c) => ({ id: c.id, nome: c.nome, n: lista.filter((p) => p.categoria === c.id).length }))
     .filter((c) => c.n > 0)
@@ -40,8 +40,12 @@ function resumir(d) {
 }
 
 export default function ComercioVitrine() {
-  const produtos = escolher(dados.produtos);
-  const r = resumir(dados);
+  // Produtos da fila só entram na conta a partir do dia em que são liberados (data de São Paulo).
+  const [hoje, setHoje] = useState('');
+  useEffect(() => { setHoje(new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })); }, []);
+  const liberados = { ...dados, produtos: dados.produtos.filter((p) => !p.liberaEm || p.liberaEm <= hoje) };
+  const produtos = escolher(liberados.produtos);
+  const r = resumir(liberados);
 
   return (
     <section id="loja-igreja-eco" className={s.faixa} aria-label="Loja Igreja Eco, vitrine de achadinhos do Mercado Livre">
