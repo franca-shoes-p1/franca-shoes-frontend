@@ -73,3 +73,19 @@ Para trocar o banner ou o visual da página, mexa em `public/comercio/assets/` (
 
 Basta não fazer o merge da branch. Se já foi publicado: remover o `<ComercioVitrine />` e o import de `pages/index.jsx`
 tira o bloco da home; remover a linha de `/comercio` em `next.config.js` e a pasta `public/comercio/` tira a página.
+
+## 5 destaques do dia (automático)
+
+A página mostra cinco anúncios que mudam sozinhos todo dia (horário de Brasília), sem servidor e sem tarefa agendada.
+Primeiro entram os produtos com `liberaEm` igual a hoje; o resto vem de um rodízio do catálogo.
+Nos destaques, preço consultado há mais de 7 dias não aparece.
+
+### Abastecer a fila (uma vez por semana, com você acompanhando)
+
+1. No Claude no Chrome, com a sua conta de afiliado aberta, peça:
+   "Escolha 35 produtos novos e ativos do Mercado Livre, de vendedores com reputação amarela ou melhor, variando
+   vendedor e categoria. Gere o meu link de afiliado de cada um e anote nome, categoria, preço, precoObs, endereço
+   da foto, link meli.la, vendedor e data de hoje (consultadoEm). Entregue em JSON. Não invente dados, não compre
+   nada e não mude nada na conta."
+2. Salve como `novos.json` e rode `node scripts/fila-comercio.js novos.json`.
+3. Confira, faça commit e aprove o merge.
