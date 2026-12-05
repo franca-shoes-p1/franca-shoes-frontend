@@ -14,7 +14,7 @@ import dados from '../public/comercio/products.json';
 const CATEGORIAS_DESTAQUE = ['games', 'ferramentas', 'celulares', 'moda'];
 
 function escolher(lista) {
-  const validos = (lista || []).filter((p) => p && p.nome && p.imagem && p.link);
+  const validos = (lista || []).filter((p) => p && p.nome && p.imagem && p.link && !p.liberaEm);
   const achados = [];
   CATEGORIAS_DESTAQUE.forEach((cat) => {
     const p = validos.find((x) => x.categoria === cat);
@@ -29,7 +29,7 @@ function escolher(lista) {
 
 // Resumo calculado do products.json: totais, data e as 5 categorias com mais produtos.
 function resumir(d) {
-  const lista = (d && d.produtos) || [];
+  const lista = ((d && d.produtos) || []).filter((p) => !p.liberaEm);
   const cats = ((d && d.categorias) || [])
     .map((c) => ({ id: c.id, nome: c.nome, n: lista.filter((p) => p.categoria === c.id).length }))
     .filter((c) => c.n > 0)

@@ -67,6 +67,56 @@
     c.hidden = favoritos.length === 0;
   }
 
+  // ---------- destaques do dia ----------
+  var POR_DIA = 5;
+  var DIAS_PRECO = 7; // preço consultado há mais tempo que isso não aparece nos destaques
+
+  function hojeSP() {
+    return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' }); // AAAA-MM-DD
+  }
+  function numeroDoDia(iso) { return Math.floor(Date.parse(iso + 'T00:00:00Z') / 86400000); }
+
+  // Produtos com "liberaEm" no futuro ficam na fila e só aparecem na data
+  function liberado(p) { return !p.liberaEm || p.liberaEm <= hojeSP(); }
+
+  // Primeiro os novos de hoje; completa com um rodízio do catálogo.
+  // Tenta não repetir categoria nem vendedor no mesmo dia.
+  function destaquesDoDia() {
+    var hoje = hojeSP();
+    var filas = dados.categorias.map(function (c) {
+      return dados.produtos.filter(function (p) { return p.categoria === c.id; }).sort(porPosicao);
+    });
+    var roda = [];
+    for (var i = 0; roda.length < dados.produtos.length; i++) {
+      var antes = roda.length;
+      filas.forEach(function (f) { if (f[i]) roda.push(f[i]); });
+      if (roda.length === antes) break;
+    }
+    var escolhidos = dados.produtos.filter(function (p) { return p.liberaEm === hoje; }).slice(0, POR_DIA);
+    if (!roda.length) return escolhidos;
+    var inicio = (numeroDoDia(hoje) * POR_DIA) % roda.length;
+    [true, false].forEach(function (rigoroso) {
+      for (var k = 0; k < roda.length && escolhidos.length < POR_DIA; k++) {
+        var p = roda[(inicio + k) % roda.length];
+        if (escolhidos.indexOf(p) > -1) continue;
+        var repete = escolhidos.some(function (e) {
+          return e.categoria === p.categoria || (p.vendedor && e.vendedor === p.vendedor);
+        });
+        if (!rigoroso || !repete) escolhidos.push(p);
+      }
+    });
+    return escolhidos;
+  }
+
+  function cardDoDia(p) {
+    var recente = numeroDoDia(hojeSP()) - numeroDoDia(p.consultadoEm || '2000-01-01') <= DIAS_PRECO;
+    var copia = {};
+    Object.keys(p).forEach(function (k) { copia[k] = p[k]; });
+    copia.posicao = null; // a posição no ranking é da data da consulta, não de hoje
+    copia.semPreco = !recente;
+    return card(copia);
+  }
+
   // ---------- card ----------
   function card(p) {
     var cat = mapaCat[p.categoria] || { nome: p.categoria };
@@ -84,8 +134,10 @@
           '<img src="' + esc(p.imagem) + '" alt="' + esc(p.nome) + '" loading="lazy" decoding="async" width="300" height="300" referrerpolicy="no-referrer">' +
         '</a>' +
         '<h3 class="card__nome"><a href="' + link + '" target="_blank" rel="' + REL + '">' + esc(p.nome) + '</a></h3>' +
-        '<p class="card__preco">' + moeda(p.preco) + obs + '</p>' +
-        '<p class="card__data">Preço consultado em ' + esc(dataCurta(p.consultadoEm)) + '</p>' +
+        (p.semPreco
+          ? '<p class="card__data">Veja o preço de hoje no Mercado Livre</p>'
+          : '<p class="card__preco">' + moeda(p.preco) + obs + '</p>' +
+            '<p class="card__data">Preço consultado em ' + esc(dataCurta(p.consultadoEm)) + '</p>') +
         '<a class="card__btn" href="' + link + '" target="_blank" rel="' + REL + '">Ver no Mercado Livre</a>' +
         '<div class="card__acoes">' +
           '<a class="card__atual" href="' + link + '" target="_blank" rel="' + REL + '">Ver preço atual no Mercado Livre</a>' +
@@ -117,6 +169,11 @@
   }
 
   function montarVitrine() {
+    var doDia = destaquesDoDia();
+    $('#gradeDia').innerHTML = doDia.map(cardDoDia).join('');
+    $('#dataHoje').textContent = '(' + dataCurta(hojeSP()) + ')';
+    $('#destaques-dia').hidden = !doDia.length;
+
     // Destaque: o mais bem colocado de cada categoria
     var destaque = dados.categorias.map(function (c) {
       return dados.produtos.filter(function (p) { return p.categoria === c.id; }).sort(porPosicao)[0];
@@ -315,7 +372,7 @@
   // ---------- início ----------
   function iniciar(json) {
     dados.categorias = json.categorias || [];
-    dados.produtos = (json.produtos || []).filter(function (p) { return p && p.id && p.nome && p.link; });
+    dados.produtos = (json.produtos || []).filter(function (p) { return p && p.id && p.nome && p.link && liberado(p); });
     dados.categorias.forEach(function (c) { mapaCat[c.id] = c; });
 
     var data = json.atualizadoEm || '';
