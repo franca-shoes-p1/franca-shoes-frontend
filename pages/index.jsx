@@ -4,6 +4,7 @@ import TopoIgreja from '../lib/TopoIgreja';
 import IgrejaHero from '../lib/IgrejaHero';
 import MembroVitrine from '../lib/MembroVitrine';
 import ComercioVitrine from '../lib/ComercioVitrine';
+import CursoRuralBanner from '../lib/CursoRuralBanner';
 
 /* Página inicial: Igreja e comunidade. A home anterior (loja) está em /loja-moda. */
 
@@ -64,6 +65,7 @@ export default function Home() {
       {/* As vitrines ficam entre o topo e a "Vitrine de projetos", fora de .home-igreja para manter o visual delas. */}
       <div className="home-igreja" dangerouslySetInnerHTML={{ __html: INICIO }} />
       <TopoIgreja />
+      <CursoRuralBanner />
       <div className="home-vitrines">
         <IgrejaHero />
         <MembroVitrine ocultar={['/vigiar-e-cultivar', '/livros']} />

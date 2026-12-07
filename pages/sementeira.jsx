@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import SiteLayout from '../lib/SiteLayout';
+import CursoRuralBanner from '../lib/CursoRuralBanner';
 import s from '../styles/site.module.css';
 
 /* Lançamento gratuito e on-line: fé e agroecologia. Sem venda e sem cadastro no site. */
@@ -46,6 +47,7 @@ export default function Sementeira() {
           <p><Link href="/">← Voltar à página inicial</Link></p>
         </div>
       </section>
+      <CursoRuralBanner />
     </SiteLayout>
   );
 }
