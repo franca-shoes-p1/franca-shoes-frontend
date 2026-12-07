@@ -44,6 +44,7 @@ const COLUNAS = [
     ['🌱', 'Vigiar e Cultivar', '/vigiar-e-cultivar'],
     ['💛', 'Fidelidade', '/fidelidade'],
     ['📖', 'E-books práticos', '/ebooks'],
+    ['🚜', 'Curso de Negócio Rural', '/curso-negocio-rural'],
   ] },
 ];
 

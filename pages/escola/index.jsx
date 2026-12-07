@@ -3,6 +3,7 @@ import Link from 'next/link';
 import s from '../../styles/escola.module.css';
 import EscolaLayout from '../../lib/EscolaLayout';
 import { chamar } from '../../lib/escola';
+import CursoRuralBanner from '../../lib/CursoRuralBanner';
 
 export default function Escola() {
   const [d, setD] = useState(null);
@@ -64,6 +65,7 @@ export default function Escola() {
           </div>
         </section>
       </main>
+      <CursoRuralBanner />
     </EscolaLayout>
   );
 }

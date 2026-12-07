@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import SiteLayout from '../lib/SiteLayout';
+import CursoRuralBanner from '../lib/CursoRuralBanner';
 import s from '../styles/site.module.css';
 
 /* Para pausar um projeto, apague a linha dele. A página do projeto continua existindo. */
@@ -34,6 +35,7 @@ const GRUPOS = [
     ['📖', 'E-books práticos', 'E-books para consultar.', '/ebooks'],
     ['🌿', 'Escola de Agropecuária Ecológica', 'Estudo e prática no campo.', '/escola'],
     ['🌱', 'Vigiar e Cultivar', 'Conheça o projeto.', '/vigiar-e-cultivar'],
+    ['🚜', 'Curso de Negócio Rural', 'Produção de alimentos e criação de animais. Pré-lançamento.', '/curso-negocio-rural'],
   ]],
 ];
 
@@ -49,6 +51,7 @@ export default function Projetos() {
           </nav>
         </div>
       </div>
+      <CursoRuralBanner />
       {GRUPOS.map(([id, t, itens], i) => (
         <section key={id} id={id} className={`${s.secao} ${i % 2 ? s.clara : ''}`}>
           <div className={s.contido}>

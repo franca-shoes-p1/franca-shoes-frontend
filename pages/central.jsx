@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import SiteLayout from '../lib/SiteLayout';
+import CursoRuralBanner from '../lib/CursoRuralBanner';
 import s from '../styles/site.module.css';
 
 /* Central de Negócios Rurais, fase de cadastro. Nada é salvo no site: o formulário só monta a mensagem do WhatsApp. */
@@ -82,6 +83,7 @@ export default function Central() {
           <p><Link href="/">← Voltar à página inicial</Link></p>
         </div>
       </section>
+      <CursoRuralBanner />
     </SiteLayout>
   );
 }
