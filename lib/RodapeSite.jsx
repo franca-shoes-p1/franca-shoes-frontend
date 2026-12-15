@@ -38,7 +38,7 @@ const COLUNAS = [
   ] },
   { t: 'Conheça', itens: [
     ['🙏', 'Seja membro da igreja', '/seja-membro'],
-    ['🕊️', 'Comunidade da Igreja', '/#comunidade'],
+    ['🕊️', 'Comunidade da Igreja', '/comunidade#comunidade'],
     ['⛪', 'Manual da Igreja', '/manual-da-igreja'],
     ['🌿', 'Escola de Agropecuária Ecológica', '/escola'],
     ['🌱', 'Vigiar e Cultivar', '/vigiar-e-cultivar'],

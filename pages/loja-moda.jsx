@@ -20,7 +20,7 @@ const ANTIGOS = {
   '#campanha': '/campanha',
   '#atendente': '/atendente',
   '#construcao': '/construcao',
-  '#comunidade': '/#comunidade',
+  '#comunidade': '/comunidade#comunidade',
 };
 
 const PLANOS = [
