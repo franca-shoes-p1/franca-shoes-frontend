@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import s from '../styles/agro.module.css';
+import CabecalhoAnimado from '../lib/CabecalhoAnimado';
 
 /* Página inicial: serviços e ensino a distância em agronegócio agroecológico.
    A home anterior (Igreja e comunidade) está em /comunidade. */
@@ -76,16 +77,10 @@ export default function Home() {
       </header>
 
       <main>
-        <section className={s.hero}>
-          <div className={s.caixa}>
-            <h1>Agroecologia que se aprende na tela e se prova no campo</h1>
-            <p>Serviços para propriedades rurais e cursos a distância em agronegócio agroecológico, começando por pasto e alimentação do gado de leite.</p>
-            <div className={s.botoes}>
-              <a className={s.principal} href={zap('Olá! Quero um diagnóstico da minha propriedade.')}>Pedir diagnóstico</a>
-              <a className={s.secundario} href={zap('Olá! Quero ser avisado quando abrir o curso.')}>Avise-me do curso</a>
-            </div>
-          </div>
-        </section>
+        <CabecalhoAnimado
+          diagnostico={zap('Olá! Quero um diagnóstico da minha propriedade.')}
+          curso={zap('Olá! Quero ser avisado quando abrir o curso.')}
+        />
 
         <section id="servicos" className={s.secao}>
           <div className={s.caixa}>
