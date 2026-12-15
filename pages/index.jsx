@@ -1,14 +1,18 @@
 import React, { useEffect } from 'react';
 import Head from 'next/head';
-import TopoIgreja from '../lib/TopoIgreja';
-import IgrejaHero from '../lib/IgrejaHero';
-import MembroVitrine from '../lib/MembroVitrine';
-import ComercioVitrine from '../lib/ComercioVitrine';
+import Link from 'next/link';
+import s from '../styles/agro.module.css';
 
-/* Página inicial: Igreja e comunidade. A home anterior (loja) está em /loja-moda. */
+/* Página inicial: serviços e ensino a distância em agronegócio agroecológico.
+   A home anterior (Igreja e comunidade) está em /comunidade. */
 
 /* Links antigos que apontavam para partes de homes anteriores. */
 const ANTIGOS = {
+  '#comunidade': '/comunidade#comunidade',
+  '#ministerios': '/comunidade#ministerios',
+  '#obra': '/comunidade#obra',
+  '#apoie': '/comunidade#apoie',
+  '#como-funciona': '/comunidade#como-funciona',
   '#agenda': '/loja-moda#agenda',
   '#calcados': '/loja-de-calcados-pronta',
   '#video': '/loja-de-calcados-pronta#video',
@@ -21,23 +25,25 @@ const ANTIGOS = {
   '#construcao': '/construcao',
 };
 
-const TITULO = 'Igreja Eco · Igreja Evangelho dos Pobres dos Alimentos Sagrados';
-const DESCRICAO = 'Comunhão cristã, aprendizado e trabalho em conjunto para construir uma comunidade na zona rural do Amazonas.';
+const TITULO = 'Igreja Eco Agro · Serviços e ensino a distância em agroecologia';
+const DESCRICAO = 'Serviços e cursos on-line de agronegócio agroecológico, com apoio digital e prática no campo.';
+const zap = (texto) => `https://wa.me/5516991543663?text=${encodeURIComponent(texto)}`;
 
-const CONTEUDO = `<div style="font-family:'Source Sans 3',sans-serif;font-size:17px;line-height:1.5;color:#17241c;background:#f4f6ef">
-<header style="background:#1f4a32;padding:12px 24px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px"><span style="color:#fff;font:700 22px Bitter,serif">Igreja Eco</span><nav style="display:flex;flex-wrap:wrap;gap:20px"><a href="#comunidade" style="color:#fff;text-decoration:none;padding:12px 4px">Comunidade</a><a href="#ministerios" style="color:#fff;text-decoration:none;padding:12px 4px">Ministérios</a><a href="#obra" style="color:#fff;text-decoration:none;padding:12px 4px">Obra rural</a><a href="/amazonas" style="color:#fff;text-decoration:none;padding:12px 4px">Amazonas</a><a href="/central" style="color:#fff;text-decoration:none;padding:12px 4px">Negócios Rurais</a><a href="#apoie" style="color:#fff;text-decoration:none;padding:12px 4px">Projetos</a><a href="/inicio-2" style="color:#fff;text-decoration:none;padding:12px 4px">Início 2</a><a href="#contato" style="color:#fff;text-decoration:none;padding:12px 4px">Contato</a></nav></div></header>
-<section id="apoie" style="background:#e6ecdf;padding:64px 24px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px"><div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font:700 34px/1.2 Bitter,serif">Vitrine de projetos</h2><p style="margin:0;max-width:680px;color:#47564c">Comece pela internet. Ainda não temos local físico. <a href="/projetos" style="font-weight:700">Ver todos os projetos</a> · <a href="/inicio-2" style="font-weight:700">Mais vitrines na página Início 2</a></p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px"><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Você mora no Amazonas?</h3><p style="margin:0;color:#47564c">Convite para pessoas, igrejas e produtores.</p><p style="margin:auto 0 0"><a href="/amazonas" style="font-weight:700;display:inline-block;padding:10px 0">Quero conversar →</a></p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Central de Negócios Rurais</h3><p style="margin:0;color:#47564c">Balcão de produtos e serviços físicos e digitais.</p><p style="margin:auto 0 0"><a href="/central" style="font-weight:700;display:inline-block;padding:10px 0">Cadastrar no balcão →</a></p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Sementeira: fé e plantio</h3><p style="margin:0;color:#47564c">Encontros on-line gratuitos para começar.</p><p style="margin:auto 0 0"><a href="/sementeira" style="font-weight:700;display:inline-block;padding:10px 0">Participar →</a></p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Escola de Agropecuária Ecológica</h3><p style="margin:0;color:#47564c">Trilhas de estudo e prática no campo.</p><p style="margin:auto 0 0"><a href="/escola" style="font-weight:700;display:inline-block;padding:10px 0">Conhecer a escola →</a></p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">E-books práticos</h3><p style="margin:0;color:#47564c">Guias para a vida no campo.</p><p style="margin:auto 0 0"><a href="/ebooks" style="font-weight:700;display:inline-block;padding:10px 0">Ver os e-books →</a></p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Manual da Igreja</h3><p style="margin:0;color:#47564c">Leia sobre a comunidade.</p><p style="margin:auto 0 0"><a href="/manual-da-igreja" style="font-weight:700;display:inline-block;padding:10px 0">Ler o manual →</a></p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Seja membro</h3><p style="margin:0;color:#47564c">Cadastro gratuito na igreja.</p><p style="margin:auto 0 0"><a href="/seja-membro" style="font-weight:700;display:inline-block;padding:10px 0">Fazer cadastro →</a></p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Canal no YouTube</h3><p style="margin:0;color:#47564c">Transmissões e vídeos.</p><p style="margin:auto 0 0"><a href="https://www.youtube.com/@RicardoBello-o6v/streams" style="font-weight:700;display:inline-block;padding:10px 0">Assistir →</a></p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Loja de Moda e Lembranças</h3><p style="margin:0;color:#47564c">Compras no Brás para revenda. Em pré-lançamento.</p><p style="margin:auto 0 0"><a href="/loja-moda" style="font-weight:700;display:inline-block;padding:10px 0">Ver a loja →</a></p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Ateliê Sob Medida</h3><p style="margin:0;color:#47564c">Sites, atendentes e automações.</p><p style="margin:auto 0 0"><a href="/atelie" style="font-weight:700;display:inline-block;padding:10px 0">Ver serviços →</a></p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Clube de Fidelidade</h3><p style="margin:0;color:#47564c">Conheça os pontos e os benefícios.</p><p style="margin:auto 0 0"><a href="/fidelidade" style="font-weight:700;display:inline-block;padding:10px 0">Ver as regras →</a></p></div></div></div></section>
-<section id="como-funciona" style="background:#f4f6ef;padding:64px 24px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px"><div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font:700 34px/1.2 Bitter,serif">Como a comunidade funciona</h2><p style="margin:0;max-width:680px;color:#47564c">Começamos pela internet e avançamos para o campo conforme o grupo cresce.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px"><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Comunhão</h3><p style="margin:0;color:#47564c">Encontros on-line, lives e grupos no WhatsApp e no Telegram.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Aprendizado</h3><p style="margin:0;color:#47564c">Curso de sobrevivência na zona rural para grupos, igrejas e cooperativas.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Trabalho</h3><p style="margin:0;color:#47564c">Cada pessoa participa em uma atividade, no ritmo que puder.</p></div></div></div></section>
-<section id="ministerios" style="background:#e6ecdf;padding:64px 24px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px"><div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font:700 34px/1.2 Bitter,serif">Ministérios</h2><p style="margin:0;max-width:680px;color:#47564c">Escolha onde você quer servir.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px"><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Palavra e acolhimento</h3><p style="margin:0;color:#47564c">Receber, ouvir e orientar quem chega.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Comunicação e tecnologia</h3><p style="margin:0;color:#47564c">Site, canal, lives e atendimento.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Comércio e serviços</h3><p style="margin:0;color:#47564c">Loja e serviços digitais.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Ensino</h3><p style="margin:0;color:#47564c">Aulas e material do curso.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Alimentação</h3><p style="margin:0;color:#47564c">Preparo e produção de alimentos.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Obras e alojamento</h3><p style="margin:0;color:#47564c">Planejar e construir os espaços.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Logística</h3><p style="margin:0;color:#47564c">Transporte, compras e entregas.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">Assistência</h3><p style="margin:0;color:#47564c">Cuidado com as pessoas da comunidade.</p></div></div></div></section>
-<section id="obra" style="background:#f4f6ef;padding:64px 24px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px"><div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font:700 34px/1.2 Bitter,serif">Caminho até a obra no Amazonas</h2><p style="margin:0;max-width:680px;color:#47564c">A igreja e a comunidade estão sendo planejadas para o Amazonas. O município ainda não foi escolhido. Cada etapa só começa quando a anterior estiver firme. <a href="/amazonas" style="font-weight:700">Você mora no Amazonas? Fale com a gente</a></p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px"><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">1. Fundar</h3><p style="margin:0;color:#47564c">Declaração de fé, organização e registro.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">2. Reunir</h3><p style="margin:0;color:#47564c">Primeiros membros e grupos de atividade.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">3. Sustentar</h3><p style="margin:0;color:#47564c">Recursos com contas claras.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">4. Buscar a terra</h3><p style="margin:0;color:#47564c">Parceiro rural e vivências de teste.</p></div><div style="background:#fff;border:1px solid #d5ddcf;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:700 20px Bitter,serif;color:#1f4a32">5. Construir</h3><p style="margin:0;color:#47564c">Alimentação, alojamento e logística.</p></div></div></div></section>
-<section id="contato" style="background:#e8b04b;padding:56px 24px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px"><h2 style="margin:0;font:700 34px/1.2 Bitter,serif">Venha conversar</h2><p style="margin:0;max-width:640px">Conte quem você é e em qual ministério gostaria de ajudar.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://wa.me/5516991543663" style="display:inline-block;padding:14px 24px;border-radius:6px;background:#1f4a32;color:#fff;border:2px solid #1f4a32;font-weight:700;text-decoration:none">Chamar no WhatsApp</a><a href="mailto:ricardobelo1973@gmail.com" style="display:inline-block;padding:14px 24px;border-radius:6px;background:#e8b04b;color:#17241c;border:2px solid #17241c;font-weight:700;text-decoration:none">Enviar e-mail</a></div></div></section>
-<footer style="background:#17241c;color:#dbe7dc;padding:32px 24px"><div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:8px"><p style="margin:0">Igreja em formação, ainda sem registro e sem CNPJ.</p><p style="margin:0"><a href="/projetos" style="color:#e8b04b">Todos os projetos</a> · <a href="/loja-moda" style="color:#e8b04b">Loja de Moda e Lembranças</a> · <a href="/catalogo" style="color:#e8b04b">Catálogo</a> · <a href="/portal" style="color:#e8b04b">Portal</a> · <a href="/inicio-2" style="color:#e8b04b">Início 2</a> · <a href="/calcados/politicas" style="color:#e8b04b">Políticas da loja de calçados</a></p></div></footer>
-</div>`;
+const SERVICOS = [
+  ['Diagnóstico da propriedade', 'Levantamento do pasto, dos animais, da água e dos custos, por fotos, vídeo ou visita combinada.'],
+  ['Plano de pasto e alimentação', 'Começando pelo gado de leite: como atravessar a seca e acompanhar o custo por litro.'],
+  ['Acompanhamento', 'Revisão do que foi planejado e dúvidas pelo WhatsApp.'],
+  ['Turmas para empresas', 'Palestra, material e dia de campo para cooperativas, laticínios e lojas agropecuárias.'],
+];
 
-const CORTE = CONTEUDO.indexOf('<section id="apoie"');
-const ESTILO = CONTEUDO.slice(0, CONTEUDO.indexOf('>') + 1);
-const INICIO = CONTEUDO.slice(0, CORTE) + '</div>';
-const RESTO = ESTILO + CONTEUDO.slice(CORTE);
+const TRILHA = [
+  ['Solo e capim', 'Coletar a amostra de solo'],
+  ['Manejo do pasto', 'Medir o capim e dividir piquetes'],
+  ['Lotação', 'Calcular animais por hectare'],
+  ['Seca', 'Calcular a comida que falta'],
+  ['Suplementação', 'Anotar leite e consumo no cocho'],
+  ['Custos', 'Fechar o custo do litro no mês'],
+];
 
 export default function Home() {
   useEffect(() => {
@@ -46,7 +52,7 @@ export default function Home() {
   }, []);
 
   return (
-    <>
+    <div className={s.pagina}>
       <Head>
         <title>{TITULO}</title>
         <meta name="description" content={DESCRICAO} />
@@ -55,21 +61,105 @@ export default function Home() {
         <meta property="og:description" content={DESCRICAO} />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&family=Source+Sans+3:wght@400;700&display=swap" />
       </Head>
-      <style jsx global>{`
-        html { scroll-behavior: smooth; }
-        body { background: #f4f6ef; }
-        .home-igreja a { color: #1f4a32; }
-        .home-vitrines a { text-decoration: none; }
-      `}</style>
-      {/* As vitrines ficam entre o topo e a "Vitrine de projetos", fora de .home-igreja para manter o visual delas. */}
-      <div className="home-igreja" dangerouslySetInnerHTML={{ __html: INICIO }} />
-      <TopoIgreja />
-      <div className="home-vitrines">
-        <IgrejaHero />
-        <MembroVitrine ocultar={['/vigiar-e-cultivar', '/livros']} />
-        <ComercioVitrine />
-      </div>
-      <div className="home-igreja" dangerouslySetInnerHTML={{ __html: RESTO }} />
-    </>
+
+      <header className={s.topo}>
+        <div className={s.caixa}>
+          <strong className={s.marca}>Igreja Eco <span>Agro</span></strong>
+          <nav className={s.menu}>
+            <a href="#servicos">Serviços</a>
+            <a href="#cursos">Cursos</a>
+            <a href="#campo">Digital e campo</a>
+            <Link href="/comunidade">Comunidade</Link>
+            <a href="#contato">Contato</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className={s.hero}>
+          <div className={s.caixa}>
+            <h1>Agroecologia que se aprende na tela e se prova no campo</h1>
+            <p>Serviços para propriedades rurais e cursos a distância em agronegócio agroecológico, começando por pasto e alimentação do gado de leite.</p>
+            <div className={s.botoes}>
+              <a className={s.principal} href={zap('Olá! Quero um diagnóstico da minha propriedade.')}>Pedir diagnóstico</a>
+              <a className={s.secundario} href={zap('Olá! Quero ser avisado quando abrir o curso.')}>Avise-me do curso</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="servicos" className={s.secao}>
+          <div className={s.caixa}>
+            <h2>Serviços</h2>
+            <p className={s.apoio}>Planos técnicos de alimentação e manejo são entregues com profissional habilitado. A parceria está em formação.</p>
+            <div className={s.grade}>
+              {SERVICOS.map(([nome, texto]) => (
+                <article key={nome} className={s.cartao}>
+                  <h3>{nome}</h3>
+                  <p>{texto}</p>
+                  <a href={zap(`Olá! Quero saber sobre: ${nome}.`)}>Perguntar no WhatsApp →</a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="cursos" className={`${s.secao} ${s.clara}`}>
+          <div className={s.caixa}>
+            <h2>Curso em preparação: leite a pasto</h2>
+            <p className={s.apoio}>Seis módulos. Cada um tem uma aula curta e uma tarefa na propriedade.</p>
+            <ol className={s.trilha}>
+              {TRILHA.map(([modulo, pratica]) => (
+                <li key={modulo}><h3>{modulo}</h3><p>Na prática: {pratica.toLowerCase()}.</p></li>
+              ))}
+            </ol>
+            <p><Link href="/escola">Conhecer a Escola de Agropecuária Ecológica</Link> · <Link href="/ebooks">Ver os e-books</Link></p>
+          </div>
+        </section>
+
+        <section id="campo" className={s.secao}>
+          <div className={s.caixa}>
+            <h2>Digital e campo</h2>
+            <div className={s.duas}>
+              <article>
+                <h3>No digital</h3>
+                <ul>
+                  <li>Aulas gravadas para ver no celular</li>
+                  <li>Planilhas e cartilhas</li>
+                  <li>Dúvidas pelo WhatsApp</li>
+                </ul>
+              </article>
+              <article>
+                <h3>No campo</h3>
+                <ul>
+                  <li>Visitas combinadas</li>
+                  <li>Dias de campo para turmas</li>
+                  <li>Exercícios feitos no seu pasto</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="contato" className={s.contato}>
+          <div className={s.caixa}>
+            <h2>Conte como é a sua propriedade</h2>
+            <p>Diga a cidade, o que você cria e o que mais aperta hoje.</p>
+            <div className={s.botoes}>
+              <a className={s.principal} href={zap('Olá! Minha cidade é ... , eu crio ... e minha maior dificuldade é ...')}>Chamar no WhatsApp</a>
+              <a className={s.secundario} href="mailto:ricardobelo1973@gmail.com">Enviar e-mail</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className={s.rodape}>
+        <div className={s.caixa}>
+          <p>Empresa em formação, ainda sem CNPJ.</p>
+          <p>
+            <Link href="/comunidade">Igreja e comunidade</Link> · <Link href="/projetos">Todos os projetos</Link> · <Link href="/inicio-2">Mais vitrines</Link> · <Link href="/central">Negócios Rurais</Link> · <Link href="/calcados/politicas">Políticas da loja de calçados</Link>
+          </p>
+        </div>
+      </footer>
+    </div>
   );
 }
