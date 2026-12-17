@@ -1,14 +1,18 @@
 import React, { useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import s from '../styles/agro.module.css';
-import CabecalhoAnimado from '../lib/CabecalhoAnimado';
+import s from '../styles/fazenda.module.css';
+import CenaFazenda from '../lib/CenaFazenda';
 
-/* Página inicial: serviços e ensino a distância em agronegócio agroecológico.
-   A home anterior (Igreja e comunidade) está em /comunidade. */
+/* Página inicial: coleção de e-books "Como montar uma fazenda agropecuária ecológica".
+   A home anterior (Igreja Eco Agro) está em /agro e a da comunidade em /comunidade.
+   Para mudar preços, volumes ou contato, edite só as listas abaixo. */
 
 /* Links antigos que apontavam para partes de homes anteriores. */
 const ANTIGOS = {
+  '#servicos': '/agro#servicos',
+  '#cursos': '/agro#cursos',
+  '#campo': '/agro#campo',
   '#comunidade': '/comunidade#comunidade',
   '#ministerios': '/comunidade#ministerios',
   '#obra': '/comunidade#obra',
@@ -26,24 +30,36 @@ const ANTIGOS = {
   '#construcao': '/construcao',
 };
 
-const TITULO = 'Igreja Eco Agro · Serviços e ensino a distância em agroecologia';
-const DESCRICAO = 'Serviços e cursos on-line de agronegócio agroecológico, com apoio digital e prática no campo.';
+const TITULO = 'Como montar uma fazenda agropecuária ecológica · E-books | Igreja Eco';
+const DESCRICAO = 'Seis e-books para planejar, do terreno à colheita, uma fazenda ecológica para consumo próprio.';
 const zap = (texto) => `https://wa.me/5516991543663?text=${encodeURIComponent(texto)}`;
+const LISTA = zap('Olá! Quero entrar na lista dos e-books da fazenda ecológica e receber o checklist do terreno quando ficar pronto.');
 
-const SERVICOS = [
-  ['Diagnóstico da propriedade', 'Levantamento do pasto, dos animais, da água e dos custos, por fotos, vídeo ou visita combinada.'],
-  ['Plano de pasto e alimentação', 'Começando pelo gado de leite: como atravessar a seca e acompanhar o custo por litro.'],
-  ['Acompanhamento', 'Revisão do que foi planejado e dúvidas pelo WhatsApp.'],
-  ['Turmas para empresas', 'Palestra, material e dia de campo para cooperativas, laticínios e lojas agropecuárias.'],
+const VOLUMES = [
+  ['🧭', 'Começar certo', 'Terra e planejamento', 'O que é agropecuária ecológica, escolha do terreno, água, documentos e mapa.', 'Ficha de diagnóstico e croqui', '#1f4a32'],
+  ['🌱', 'Solo vivo', 'A base de tudo', 'Análise de solo, compostagem, adubação verde, cobertura e erosão.', 'Plano de recuperação do solo', '#7a4a2b'],
+  ['🥬', 'Horta, roça e pomar', 'Plantar o ano todo', 'Culturas, calendário, rotação, consórcio, sementes, pragas e doenças.', 'Calendário de 12 meses', '#4f7d22'],
+  ['🐄', 'Criação integrada', 'Animais no sistema', 'Galinhas, pequenos ruminantes, pastagem, bem-estar e uso do esterco.', 'Plano de manejo dos animais', '#9c3f2c'],
+  ['📋', 'Regras e registros', 'Fazer do jeito certo', 'Produção sem venda, cadastro dos animais, CAR, uso da água e registros.', 'Caderno de campo', '#245a72'],
+  ['🧺', 'Custos e autossuficiência', 'A casa abastecida', 'Investimento inicial, orçamento, conservação e abastecimento da família.', 'Planilha de custos', '#8a6a12'],
 ];
 
-const TRILHA = [
-  ['Solo e capim', 'Coletar a amostra de solo'],
-  ['Manejo do pasto', 'Medir o capim e dividir piquetes'],
-  ['Lotação', 'Calcular animais por hectare'],
-  ['Seca', 'Calcular a comida que falta'],
-  ['Suplementação', 'Anotar leite e consumo no cocho'],
-  ['Custos', 'Fechar o custo do litro no mês'],
+const CAMINHO = [
+  ['🗺️', 'Conhecer a terra'],
+  ['🪱', 'Cuidar do solo'],
+  ['🌾', 'Plantar'],
+  ['🐓', 'Criar'],
+  ['📒', 'Registrar'],
+  ['🍲', 'Colher e comer'],
+];
+
+const OUTROS = [
+  ['Agroecologia: serviços e curso', 'Diagnóstico da propriedade e curso de leite a pasto.', '/agro'],
+  ['Igreja e comunidade', 'Ministérios, obra rural e vitrine de projetos.', '/comunidade'],
+  ['Outros e-books', 'Guias práticos já cadastrados no site.', '/ebooks'],
+  ['Loja de calçados', 'Sua loja on-line de calçados.', '/loja-de-calcados-pronta'],
+  ['Mais vitrines', 'As vitrines da página Início 2.', '/inicio-2'],
+  ['Todos os projetos', 'A lista completa do portal.', '/projetos'],
 ];
 
 export default function Home() {
@@ -60,88 +76,110 @@ export default function Home() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta property="og:title" content={TITULO} />
         <meta property="og:description" content={DESCRICAO} />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&family=Source+Sans+3:wght@400;700&display=swap" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&display=swap" />
       </Head>
 
       <header className={s.topo}>
-        <div className={s.caixa}>
-          <strong className={s.marca}>Igreja Eco <span>Agro</span></strong>
-          <nav className={s.menu}>
-            <a href="#servicos">Serviços</a>
-            <a href="#cursos">Cursos</a>
-            <a href="#campo">Digital e campo</a>
-            <Link href="/comunidade">Comunidade</Link>
-            <a href="#contato">Contato</a>
+        <div className={`${s.caixa} ${s.barra}`}>
+          <a href="#inicio" className={s.marca}>Igreja Eco <span>Fazenda</span></a>
+          <nav className={s.menu} aria-label="Principal">
+            <a href="#colecao">E-books</a>
+            <a href="#caminho">Como funciona</a>
+            <a href="#precos">Preços</a>
+            <a href="#projetos">Outros projetos</a>
           </nav>
         </div>
       </header>
 
-      <main>
-        <CabecalhoAnimado
-          diagnostico={zap('Olá! Quero um diagnóstico da minha propriedade.')}
-          curso={zap('Olá! Quero ser avisado quando abrir o curso.')}
-        />
+      <main id="inicio">
+        <section className={s.hero}>
+          <div className={`${s.caixa} ${s.heroTexto}`}>
+            <span className={s.selo}>Coleção em preparação · 6 volumes</span>
+            <h1>Como montar uma <em>fazenda agropecuária ecológica</em></h1>
+            <p>Do terreno à primeira colheita: um passo de cada vez, para produzir o alimento da sua própria mesa.</p>
+            <div className={s.botoes}>
+              <a className={s.principal} href={LISTA}>Entrar na lista pelo WhatsApp</a>
+              <a className={s.secundario} href="#colecao">Ver os 6 volumes</a>
+            </div>
+          </div>
+          <CenaFazenda />
+        </section>
 
-        <section id="servicos" className={s.secao}>
+        <section id="colecao" className={s.secao}>
           <div className={s.caixa}>
-            <h2>Serviços</h2>
-            <p className={s.apoio}>Planos técnicos de alimentação e manejo são entregues com profissional habilitado. A parceria está em formação.</p>
+            <h2>A coleção</h2>
+            <p className={s.apoio}>Cada volume ensina o que fazer, o passo a passo e os erros comuns, e termina com uma entrega sua.</p>
             <div className={s.grade}>
-              {SERVICOS.map(([nome, texto]) => (
-                <article key={nome} className={s.cartao}>
-                  <h3>{nome}</h3>
-                  <p>{texto}</p>
-                  <a href={zap(`Olá! Quero saber sobre: ${nome}.`)}>Perguntar no WhatsApp →</a>
+              {VOLUMES.map(([icone, nome, sub, texto, entrega, cor], i) => (
+                <article key={nome} className={s.volume} style={{ '--cor': cor }}>
+                  <div className={s.palco}>
+                    <div className={s.livro}>
+                      <span className={s.num}>Volume {i + 1}</span>
+                      <span className={s.icone} aria-hidden="true">{icone}</span>
+                      <strong>{nome}</strong>
+                      <small>{sub}</small>
+                    </div>
+                  </div>
+                  <div className={s.info}>
+                    <h3>{nome}</h3>
+                    <p>{texto}</p>
+                    <p className={s.entrega}><span>Você entrega:</span> {entrega}</p>
+                  </div>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="cursos" className={`${s.secao} ${s.clara}`}>
+        <section id="caminho" className={s.faixaVerde}>
           <div className={s.caixa}>
-            <h2>Curso em preparação: leite a pasto</h2>
-            <p className={s.apoio}>Seis módulos. Cada um tem uma aula curta e uma tarefa na propriedade.</p>
-            <ol className={s.trilha}>
-              {TRILHA.map(([modulo, pratica]) => (
-                <li key={modulo}><h3>{modulo}</h3><p>Na prática: {pratica.toLowerCase()}.</p></li>
+            <h2>O caminho na sua terra</h2>
+            <ol className={s.caminho}>
+              {CAMINHO.map(([icone, passo]) => (
+                <li key={passo}><span aria-hidden="true">{icone}</span>{passo}</li>
               ))}
             </ol>
-            <p><Link href="/escola">Conhecer a Escola de Agropecuária Ecológica</Link> · <Link href="/ebooks">Ver os e-books</Link></p>
+            <p className={s.aviso}>A produção ensinada aqui é para consumo próprio, sem venda de alimentos. É um guia de estudo e planejamento: não substitui agrônomo, zootecnista ou veterinário.</p>
           </div>
         </section>
 
-        <section id="campo" className={s.secao}>
+        <section id="precos" className={s.secao}>
           <div className={s.caixa}>
-            <h2>Digital e campo</h2>
-            <div className={s.duas}>
+            <h2>Preços previstos</h2>
+            <p className={s.apoio}>As vendas ainda não abriram. Entre na lista para saber quando o primeiro volume sair.</p>
+            <div className={s.precos}>
               <article>
-                <h3>No digital</h3>
-                <ul>
-                  <li>Aulas gravadas para ver no celular</li>
-                  <li>Planilhas e cartilhas</li>
-                  <li>Dúvidas pelo WhatsApp</li>
-                </ul>
+                <h3>Checklist do terreno</h3>
+                <b>Grátis</b>
+                <p>Amostra para começar a avaliar a terra.</p>
+                <a href={LISTA}>Quero receber</a>
               </article>
               <article>
-                <h3>No campo</h3>
-                <ul>
-                  <li>Visitas combinadas</li>
-                  <li>Dias de campo para turmas</li>
-                  <li>Exercícios feitos no seu pasto</li>
-                </ul>
+                <h3>Volume avulso</h3>
+                <b>R$ 29,90</b>
+                <p>Um e-book em PDF, com a ficha de campo.</p>
+                <a href={zap('Olá! Quero ser avisado quando o volume 1 da fazenda ecológica ficar pronto.')}>Avise-me</a>
+              </article>
+              <article className={s.destaque}>
+                <h3>Coleção completa</h3>
+                <b>R$ 119,90</b>
+                <p>Os 6 volumes e todas as fichas e planilhas.</p>
+                <a href={zap('Olá! Tenho interesse na coleção completa da fazenda ecológica.')}>Tenho interesse</a>
               </article>
             </div>
           </div>
         </section>
 
-        <section id="contato" className={s.contato}>
+        <section id="projetos" className={`${s.secao} ${s.creme}`}>
           <div className={s.caixa}>
-            <h2>Conte como é a sua propriedade</h2>
-            <p>Diga a cidade, o que você cria e o que mais aperta hoje.</p>
-            <div className={s.botoes}>
-              <a className={s.principal} href={zap('Olá! Minha cidade é ... , eu crio ... e minha maior dificuldade é ...')}>Chamar no WhatsApp</a>
-              <a className={s.secundario} href="mailto:ricardobelo1973@gmail.com">Enviar e-mail</a>
+            <h2>Outros projetos do portal</h2>
+            <div className={s.outros}>
+              {OUTROS.map(([nome, texto, href]) => (
+                <Link key={href} href={href} className={s.outro}>
+                  <strong>{nome}</strong>
+                  <span>{texto}</span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
@@ -149,10 +187,8 @@ export default function Home() {
 
       <footer className={s.rodape}>
         <div className={s.caixa}>
-          <p>Empresa em formação, ainda sem CNPJ.</p>
-          <p>
-            <Link href="/comunidade">Igreja e comunidade</Link> · <Link href="/projetos">Todos os projetos</Link> · <Link href="/inicio-2">Mais vitrines</Link> · <Link href="/central">Negócios Rurais</Link> · <Link href="/calcados/politicas">Políticas da loja de calçados</Link>
-          </p>
+          <p><a href={LISTA}>WhatsApp (16) 99154-3663</a> · <a href="mailto:ricardobelo1973@gmail.com">ricardobelo1973@gmail.com</a></p>
+          <p>Empresa em formação, ainda sem CNPJ. · <Link href="/central">Negócios Rurais</Link> · <Link href="/calcados/politicas">Políticas da loja de calçados</Link></p>
         </div>
       </footer>
     </div>
