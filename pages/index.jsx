@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import s from '../styles/discipulos.module.css';
+import CenaIgreja from '../lib/CenaIgreja';
 
 /* Página inicial: Igreja Eco, comunidade de discípulos (login e painel em /membros).
    A home dos e-books da fazenda está em /fazenda, a Igreja Eco Agro em /agro e a antiga da comunidade em /comunidade.
@@ -126,12 +127,7 @@ export default function Home() {
       </Head>
 
       <header className={s.hero}>
-        <svg className={s.arcos} aria-hidden="true" width="760" height="760" viewBox="0 0 760 760">
-          <circle cx="380" cy="380" r="360" fill="none" stroke="#1F4D36" strokeWidth="2" />
-          <circle cx="380" cy="380" r="280" fill="none" stroke="#1F4D36" strokeWidth="2" />
-          <circle cx="380" cy="380" r="200" fill="none" stroke="#2C6A4A" strokeWidth="2" />
-          <circle cx="380" cy="380" r="120" fill="#1F4D36" />
-        </svg>
+        <CenaIgreja />
         <div className={s.caixa}>
           <div className={s.barra}>
             <a href="#topo" className={s.marca}>
