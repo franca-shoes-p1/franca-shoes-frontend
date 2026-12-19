@@ -3,6 +3,8 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import s from '../styles/discipulos.module.css';
 import CenaIgreja from '../lib/CenaIgreja';
+import IconeRede from '../lib/IconeRede';
+import { REDES_ATIVAS } from '../lib/redesHome';
 
 /* Página inicial: Igreja Eco, comunidade de discípulos (login e painel em /membros).
    A home dos e-books da fazenda está em /fazenda, a Igreja Eco Agro em /agro e a antiga da comunidade em /comunidade.
@@ -57,6 +59,8 @@ const ASSISTENTES = {
 const IDS_ASS = ['boasvindas', 'membros', 'campo'];
 const RESPOSTA_LIVRE = 'Anotei a sua pergunta. Os assistentes ainda respondem só às perguntas prontas; para este assunto, chame o fundador pelo WhatsApp.';
 const chatsIniciais = () => Object.fromEntries(IDS_ASS.map((id) => [id, [{ w: 'bot', t: ASSISTENTES[id].oi }]]));
+
+function externo(url) { return /^https?:/.test(url) ? { target: '_blank', rel: 'noopener noreferrer' } : {}; }
 
 export default function Home() {
   const router = useRouter();
@@ -138,6 +142,7 @@ export default function Home() {
               <a href="#caminho-discipulo">Como funciona</a>
               <a href="#area-membros">Área de membros</a>
               <a href="#assistentes-ia">Assistentes</a>
+              <a href="#redes">Redes</a>
               <a href="#perguntas">Perguntas</a>
               <a href="/projetos">Outros projetos</a>
             </nav>
@@ -153,6 +158,12 @@ export default function Home() {
                 <a className={s.btnBorda} href="#caminho-discipulo">Como funciona</a>
               </div>
               <p className={s.nota}>Sem dízimo e sem oferta. A obra é levantada com a venda dos produtos da comunidade.</p>
+              <div className={s.redesTopo} aria-label="Nossas redes">
+                <span>Siga e fale com a gente</span>
+                {REDES_ATIVAS.map((r) => (
+                  <a key={r.id} href={r.url} {...externo(r.url)} className={`${s.bolinha} ${s['r_' + r.id]}`} aria-label={r.nome} title={r.nome}><IconeRede id={r.id} /></a>
+                ))}
+              </div>
             </div>
 
             <div id="entrar-na-comunidade" className={s.cartao}>
@@ -320,6 +331,22 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="redes" className={`${s.caixa} ${s.secao}`}>
+          <p className={s.sobre}>Redes e contato</p>
+          <h2>Estamos onde você está</h2>
+          <p className={s.apoio}>Acompanhe a igreja pelas redes, assista às lives e fale com o fundador. Toque no cartão para abrir.</p>
+          <div className={s.redesGrade}>
+            {REDES_ATIVAS.map((r, i) => (
+              <a key={r.id} href={r.url} {...externo(r.url)} className={`${s.redeCard} ${s['r_' + r.id]}`} style={{ animationDelay: `${i * 70}ms` }}>
+                <span className={s.redeIco}><IconeRede id={r.id} tamanho={28} /></span>
+                <b className={s.serifa}>{r.nome}</b>
+                <span className={s.redeTxt}>{r.texto}</span>
+                <span className={s.redeAcao}>{r.rotulo} <i aria-hidden="true">→</i></span>
+              </a>
+            ))}
+          </div>
+        </section>
+
         <section id="perguntas" className={s.perguntas}>
           <p className={s.sobre}>Perguntas frequentes</p>
           <h2>Antes de entrar</h2>
@@ -341,6 +368,11 @@ export default function Home() {
           <div>
             <span className={`${s.tit} ${s.serifa}`}>Igreja Eco</span>
             <p style={{ fontSize: 15, maxWidth: 380 }}>Igreja virtual do canal Evangelho dos Pobres dos Alimentos Sagrados. Empresa em formação, ainda sem CNPJ.</p>
+            <div className={s.redesRodape}>
+              {REDES_ATIVAS.map((r) => (
+                <a key={r.id} href={r.url} {...externo(r.url)} className={`${s.bolinha} ${s['r_' + r.id]}`} aria-label={r.nome} title={r.nome}><IconeRede id={r.id} /></a>
+              ))}
+            </div>
           </div>
           <div>
             <b>Contato</b>
