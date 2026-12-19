@@ -1,0 +1,68 @@
+/* Paisagem animada do topo da home. Só usa transform e opacity, para ficar leve no celular. */
+.cena{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;--mx:0;--my:0}
+.cena *{pointer-events:none}
+.ceu{position:absolute;inset:0;background:linear-gradient(180deg,#081a12 0%,#0f2a1e 38%,#1a4631 68%,#5b6a35 88%,#c98f2e 100%);background-size:100% 140%;animation:amanhece 24s ease-in-out infinite alternate}
+.estrelas{position:absolute;inset:0 0 45% 0;opacity:.7;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 28% 8%,#fff,transparent),radial-gradient(1px 1px at 44% 26%,#fff,transparent),radial-gradient(1.5px 1.5px at 63% 12%,#fff,transparent),radial-gradient(1px 1px at 78% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 91% 9%,#fff,transparent),radial-gradient(1px 1px at 7% 40%,#fff,transparent),radial-gradient(1px 1px at 55% 5%,#fff,transparent);animation:cintila 6s ease-in-out infinite alternate}
+
+/* camadas com profundidade: cada uma anda um pouco diferente com o mouse */
+.par{position:absolute;inset:0;transition:transform .5s ease-out;will-change:transform}
+.pSol{transform:translate3d(calc(var(--mx)*-8px),calc(var(--my)*-4px),0)}
+.pNuvem{transform:translate3d(calc(var(--mx)*-14px),calc(var(--my)*-6px),0)}
+.pPassaro{transform:translate3d(calc(var(--mx)*-20px),calc(var(--my)*-8px),0)}
+.f1p{transform:translate3d(calc(var(--mx)*-10px),0,0)}
+.f2p{transform:translate3d(calc(var(--mx)*-20px),0,0)}
+.f3p{transform:translate3d(calc(var(--mx)*-34px),0,0)}
+.pFolha{transform:translate3d(calc(var(--mx)*-40px),calc(var(--my)*-12px),0)}
+
+/* sol nascendo atrás da floresta */
+.sol{position:absolute;left:50%;bottom:-170px;width:560px;height:560px;margin-left:-280px;animation:respira 9s ease-in-out infinite}
+.disco{position:absolute;inset:150px;border-radius:50%;background:radial-gradient(circle,#ffe7a3 0%,#f3bf55 45%,rgba(227,169,59,.0) 72%)}
+.raios{position:absolute;inset:-120px;border-radius:50%;opacity:.38;background:repeating-conic-gradient(from 0deg,rgba(255,226,150,.9) 0 5deg,rgba(255,226,150,0) 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 18%,transparent 68%);mask-image:radial-gradient(circle,#000 18%,transparent 68%);animation:gira 90s linear infinite}
+
+.nuvem{position:absolute;left:-30%;width:var(--w);height:calc(var(--w)*.22);border-radius:999px;background:rgba(255,244,214,.10);filter:blur(3px);animation:passa var(--d) linear var(--dl) infinite}
+.nuvem::before,.nuvem::after{content:'';position:absolute;border-radius:50%;background:inherit}
+.nuvem::before{width:42%;height:150%;left:14%;bottom:30%}
+.nuvem::after{width:32%;height:120%;left:52%;bottom:35%}
+
+.passaro{position:absolute;left:-60px;animation:voa var(--d) linear var(--dl) infinite;opacity:.8}
+.passaro svg{display:block;transform:scale(var(--t));transform-origin:center;animation:bate .55s ease-in-out infinite alternate}
+
+.floresta{position:absolute;left:-4%;bottom:0;width:108%;height:200px;display:block}
+.f1{height:210px;animation:balanco 16s ease-in-out infinite alternate;bottom:26px}
+.f2{height:190px;animation:balanco 12s ease-in-out -4s infinite alternate-reverse;bottom:6px}
+.f3{height:170px;animation:balanco 9s ease-in-out -2s infinite alternate;bottom:-14px}
+
+.rio{position:absolute;left:0;right:0;bottom:0;height:44px;overflow:hidden}
+.rio svg{position:absolute;left:0;bottom:0;width:200%;height:44px;display:block}
+.onda1{animation:corre 14s linear infinite}
+.onda2{animation:corre 9s linear infinite reverse;bottom:-8px!important}
+.brilho{position:absolute;left:50%;bottom:10px;width:200px;height:6px;margin-left:-100px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,226,150,.8),transparent 70%);animation:cintila 3s ease-in-out infinite alternate}
+
+.folha{position:absolute;top:-24px;width:var(--t);height:var(--t);background:var(--cor);border-radius:0 100% 0 100%;opacity:.85;animation:cai var(--d) linear var(--dl) infinite}
+.vaga{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px 3px rgba(255,214,120,.7);animation:flutua var(--d) ease-in-out var(--dl) infinite}
+
+/* escurece a esquerda e o centro para o texto continuar fácil de ler */
+.veu{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,26,18,.72) 0%,rgba(8,26,18,.38) 48%,rgba(8,26,18,0) 80%)}
+
+@keyframes amanhece{from{background-position:0 0}to{background-position:0 100%}}
+@keyframes cintila{from{opacity:.35}to{opacity:.9}}
+@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes passa{from{transform:translateX(0)}to{transform:translateX(190vw)}}
+@keyframes voa{0%{transform:translate(0,0)}25%{transform:translate(30vw,-14px)}50%{transform:translate(60vw,8px)}75%{transform:translate(90vw,-10px)}100%{transform:translate(120vw,0)}}
+@keyframes bate{from{transform:scale(var(--t)) scaleY(1)}to{transform:scale(var(--t)) scaleY(.35)}}
+@keyframes balanco{from{transform:translateX(-1.6%)}to{transform:translateX(1.6%)}}
+@keyframes corre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes cai{0%{transform:translate3d(0,0,0) rotate(0)}25%{transform:translate3d(36px,30vh,0) rotate(120deg)}50%{transform:translate3d(-24px,62vh,0) rotate(240deg)}75%{transform:translate3d(40px,92vh,0) rotate(330deg)}100%{transform:translate3d(-10px,125vh,0) rotate(420deg)}}
+@keyframes flutua{0%,100%{transform:translate3d(0,0,0);opacity:.15}30%{opacity:1}50%{transform:translate3d(18px,-26px,0);opacity:.7}80%{opacity:1}}
+
+@media (max-width:700px){
+  .folha:nth-child(n+7),.vaga:nth-child(n+8),.passaro:nth-child(n+4){display:none}
+  .sol{width:420px;height:420px;margin-left:-210px}
+  .disco{inset:110px}
+  .veu{background:rgba(8,26,18,.5)}
+}
+@media (prefers-reduced-motion:reduce){
+  .cena *,.cena{animation:none!important;transition:none!important}
+  .folha,.vaga,.passaro{display:none}
+}

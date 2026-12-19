@@ -8,12 +8,12 @@
 
 /* topo + hero */
 .hero{background:var(--verde2);color:var(--creme);position:relative;overflow:hidden}
-.arcos{position:absolute;right:-180px;top:-220px;opacity:.5;pointer-events:none}
-.barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;position:relative}
+
+.barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;position:relative;z-index:2}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--creme);font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:22px}
 .menu{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:16px}
 .menu a{color:var(--creme);text-decoration:none;padding:10px 2px}
-.heroGrade{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:72px;padding-bottom:88px;position:relative}
+.heroGrade{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:72px;padding-bottom:150px;position:relative;z-index:2}
 .heroTexto{flex:1 1 520px;min-width:0;animation:subir .7s ease-out both}
 .selo{display:inline-flex;align-items:center;gap:10px;border:1px solid #2c6a4a;border-radius:999px;padding:6px 16px 6px 12px;font-size:15px}
 .ponto{width:10px;height:10px;border-radius:50%;background:var(--ouro);display:inline-block;animation:pulsa 1.8s ease-out infinite}
@@ -140,4 +140,12 @@
 @keyframes subir{from{transform:translateY(14px);opacity:.01}to{transform:translateY(0);opacity:1}}
 @keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(227,169,59,.55)}100%{box-shadow:0 0 0 14px rgba(227,169,59,0)}}
 @media (prefers-reduced-motion: reduce){.heroTexto,.ponto{animation:none}}
-@media (max-width:600px){.lateral,.mLateral{flex:1 1 100%}.caixa{padding-left:18px;padding-right:18px}.cartao{padding:20px}.conteudo{padding:20px}.heroGrade{padding-top:44px;padding-bottom:56px}.perguntas{padding-left:18px;padding-right:18px}}
+@media (max-width:600px){.lateral,.mLateral{flex:1 1 100%}.caixa{padding-left:18px;padding-right:18px}.cartao{padding:20px}.conteudo{padding:20px}.heroGrade{padding-top:44px;padding-bottom:130px}.perguntas{padding-left:18px;padding-right:18px}}
+
+/* detalhes do cabeçalho */
+.marca svg{filter:drop-shadow(0 0 6px rgba(227,169,59,.55));animation:brilha 4s ease-in-out infinite alternate}
+.menu a{position:relative}
+.menu a::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--ouro);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.menu a:hover::after,.menu a:focus-visible::after{transform:scaleX(1)}
+@keyframes brilha{from{filter:drop-shadow(0 0 2px rgba(227,169,59,.3))}to{filter:drop-shadow(0 0 10px rgba(227,169,59,.9))}}
+@media (prefers-reduced-motion: reduce){.marca svg{animation:none}}
