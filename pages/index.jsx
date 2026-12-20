@@ -5,6 +5,7 @@ import s from '../styles/discipulos.module.css';
 import CenaIgreja from '../lib/CenaIgreja';
 import IconeRede from '../lib/IconeRede';
 import { REDES_ATIVAS } from '../lib/redesHome';
+import TerrasSecao from '../lib/TerrasSecao';
 
 /* Página inicial: Igreja Eco, comunidade de discípulos (login e painel em /membros).
    A home dos e-books da fazenda está em /fazenda, a Igreja Eco Agro em /agro e a antiga da comunidade em /comunidade.
@@ -361,6 +362,7 @@ export default function Home() {
             ))}
           </div>
         </section>
+        <TerrasSecao embutido />
       </main>
 
       <footer className={s.rodape}>
