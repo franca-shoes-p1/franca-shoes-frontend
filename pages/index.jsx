@@ -6,6 +6,7 @@ import CenaIgreja from '../lib/CenaIgreja';
 import IconeRede from '../lib/IconeRede';
 import { REDES_ATIVAS } from '../lib/redesHome';
 import TerrasSecao from '../lib/TerrasSecao';
+import VitrineEscola from '../lib/VitrineEscola';
 
 /* Página inicial: Igreja Eco, comunidade de discípulos (login e painel em /membros).
    A home dos e-books da fazenda está em /fazenda, a Igreja Eco Agro em /agro e a antiga da comunidade em /comunidade.
@@ -140,6 +141,7 @@ export default function Home() {
               Igreja Eco
             </a>
             <nav className={s.menu} aria-label="Principal">
+              <a href="#cursos">Cursos</a>
               <a href="#caminho-discipulo">Como funciona</a>
               <a href="#area-membros">Área de membros</a>
               <a href="#assistentes-ia">Assistentes</a>
@@ -148,6 +150,11 @@ export default function Home() {
               <a href="/projetos">Outros projetos</a>
             </nav>
           </div>
+        </div>
+
+        <VitrineEscola />
+
+        <div className={s.caixa}>
 
           <div id="topo" className={s.heroGrade}>
             <div className={s.heroTexto}>
