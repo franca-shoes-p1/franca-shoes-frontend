@@ -394,6 +394,7 @@ export default function Home() {
             <a href="/projetos">Todos os projetos</a>
             <a href="/central">Negócios Rurais</a>
             <a href="/calcados/politicas">Políticas da loja de calçados</a>
+            <a href="/admin/cursos">Painel admin</a>
           </div>
         </div>
       </footer>
