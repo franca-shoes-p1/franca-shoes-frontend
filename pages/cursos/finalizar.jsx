@@ -11,6 +11,7 @@ const CHECKS = [
   ['curso', 'Entendi que é material educativo, não é consultoria nem dá diploma do MEC.'],
   ['dados', 'Autorizo usar meu nome e e-mail para entregar o e-book e me atender.'],
 ];
+const GUARDADO = 'pedido_escola';
 const novoCodigo = () => 'EC' + Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, '0');
 
 export default function Finalizar() {
@@ -23,6 +24,50 @@ export default function Finalizar() {
   const [erro, setErro] = useState('');
   const [ocupado, setOcupado] = useState(false);
   const [copiado, setCopiado] = useState(false);
+  const [auto, setAuto] = useState(null); // venda automática: { id, chave } + dados vindos do servidor
+
+  // Volta ao pedido pelo link do e-mail ou depois de recarregar a página.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    let ref = q.get('p') && q.get('c') ? { id: q.get('p'), chave: q.get('c') } : null;
+    try { ref = ref || JSON.parse(localStorage.getItem(GUARDADO) || 'null'); } catch (e) { /* sem armazenamento */ }
+    if (ref) { setAuto(ref); setPasso(2); }
+  }, []);
+
+  // Pergunta ao servidor a cada 6 segundos até o pagamento ser confirmado e o e-book sair.
+  useEffect(() => {
+    if (!auto || (auto.pago && auto.entregue) || auto.status === 'cancelado' || auto.status === 'reembolsado') return undefined;
+    let parar = false;
+    let vezes = 0;
+    let t;
+    const ver = async () => {
+      try {
+        const r = await fetch(`/api/cursos/pedido?p=${encodeURIComponent(auto.id)}&c=${encodeURIComponent(auto.chave)}`);
+        if (r.status === 404) { esquecer(); return; }
+        if (r.ok) {
+          const d = await r.json();
+          const qr = d.copiaecola ? await QRCode.toDataURL(d.copiaecola, { width: 280, margin: 1 }) : '';
+          if (parar) return;
+          setAuto((a) => a && { ...a, ...d, qr });
+          if (d.pago) {
+            setPasso(3);
+            try { localStorage.removeItem(GUARDADO); } catch (e) { /* ok */ }
+          }
+          if (d.pago && d.entregue) return;
+        }
+      } catch (e) { /* sem internet: tenta de novo */ }
+      vezes += 1;
+      if (!parar && vezes < 300) t = setTimeout(ver, 6000);
+    };
+    t = setTimeout(ver, auto.total ? 6000 : 0);
+    return () => { parar = true; clearTimeout(t); };
+  }, [auto?.id, auto?.pago, auto?.entregue, auto?.status]);
+
+  function esquecer() {
+    try { localStorage.removeItem(GUARDADO); } catch (e) { /* ok */ }
+    window.history.replaceState(null, '', window.location.pathname);
+    setAuto(null); setPedido(null); setCopiado(false); setPasso(1);
+  }
 
   useEffect(() => { window.scrollTo(0, 0); }, [passo]);
 
@@ -35,6 +80,19 @@ export default function Finalizar() {
     setOcupado(true);
     setErro('');
     try {
+      const a = await fetch('/api/cursos/pedido', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ itens, nome: f.nome.trim(), email: f.email.trim() }) });
+      const da = await a.json().catch(() => ({}));
+      if (a.ok) {
+        const ref = { id: da.id, chave: da.chave };
+        try { localStorage.setItem(GUARDADO, JSON.stringify(ref)); } catch (e2) { /* ok */ }
+        carrinho.limpar();
+        setAuto(ref);
+        setPasso(2);
+        setOcupado(false);
+        return;
+      }
+      if (!da.manual) throw new Error(da.erro || 'Não foi possível gerar o PIX. Tente de novo.');
+      // Enquanto a venda automática não estiver configurada, segue pelo WhatsApp.
       const codigo = novoCodigo();
       const r = await fetch('/api/cursos/pix', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ itens, pedido: codigo }) });
       const d = await r.json().catch(() => ({}));
@@ -50,7 +108,7 @@ export default function Finalizar() {
 
   async function copiar() {
     try {
-      await navigator.clipboard.writeText(pedido.pix.copiaecola);
+      await navigator.clipboard.writeText(auto ? auto.copiaecola : pedido.pix.copiaecola);
       setCopiado(true);
     } catch (e) {
       setErro('Não consegui copiar. Selecione o código e copie.');
@@ -63,7 +121,39 @@ export default function Finalizar() {
 
   return (
     <Loja titulo="Finalizar compra" passo={passo}>
-      {passo === 1 && (!pronto ? <p>Carregando…</p> : itens.length === 0 ? (
+      {auto && passo === 2 && (
+        <div className={`${s.caixaBranca} ${s.centro}`}>
+          {!auto.total ? <p>Carregando o seu pedido…</p> : auto.copiaecola && auto.status === 'aguardando' ? (
+            <>
+              <h1>Pague {brl(auto.total)} por PIX</h1>
+              <p>Pedido <b>{auto.codigo}</b></p>
+              <img src={auto.qr} width="280" height="280" alt="QR Code do PIX" />
+              <textarea readOnly rows={3} value={auto.copiaecola} aria-label="PIX copia e cola" onFocus={(e) => e.target.select()} />
+              <button type="button" className={s.borda} onClick={copiar}>{copiado ? '✓ Código copiado' : 'Copiar código PIX'}</button>
+              <p role="status">⏳ Aguardando o pagamento. Esta tela muda sozinha.</p>
+            </>
+          ) : (
+            <p>{auto.status === 'reembolsado' ? 'Este pagamento foi devolvido.' : auto.status === 'valor_divergente' ? 'O valor pago não confere. Fale conosco no WhatsApp.' : 'Este PIX venceu ou foi cancelado.'}</p>
+          )}
+          {erro && <p className={s.erro} role="alert">{erro}</p>}
+          <button type="button" className={s.remover} onClick={esquecer}>Fazer um novo pedido</button>
+        </div>
+      )}
+
+      {auto && passo === 3 && (
+        <div className={`${s.caixaBranca} ${s.centro}`}>
+          <span className={s.ok} aria-hidden="true">✓</span>
+          <h1>Pagamento confirmado!</h1>
+          <p>Pedido <b>{auto.codigo}</b></p>
+          <p role="status">{auto.entregue ? `Enviamos o e-book para ${auto.email}. Olhe também a caixa de spam.` : `Estamos enviando o e-book para ${auto.email}. Você já pode baixar aqui.`}</p>
+          {(auto.itens || []).map((i) => (
+            <a key={i.slug} className={s.botao} href={`/api/cursos/baixar?p=${auto.id}&c=${auto.chave}&slug=${i.slug}`}>⬇ Baixar: {i.titulo}</a>
+          ))}
+          <Link href="/cursos">Voltar aos cursos</Link>
+        </div>
+      )}
+
+      {!auto && passo === 1 && (!pronto ? <p>Carregando…</p> : itens.length === 0 ? (
         <div className={s.caixaBranca}><p>Seu carrinho está vazio.</p><Link className={s.botao} href="/cursos">Ver os cursos</Link></div>
       ) : (
         <div className={s.duas}>
@@ -94,7 +184,7 @@ export default function Finalizar() {
         </div>
       ))}
 
-      {passo === 2 && pedido && (
+      {!auto && passo === 2 && pedido && (
         <div className={`${s.caixaBranca} ${s.centro}`}>
           <h1>Pague {brl(pedido.total)} por PIX</h1>
           <p>Pedido <b>{pedido.codigo}</b></p>
@@ -115,7 +205,7 @@ export default function Finalizar() {
         </div>
       )}
 
-      {passo === 3 && pedido && (
+      {!auto && passo === 3 && pedido && (
         <div className={`${s.caixaBranca} ${s.centro}`}>
           <span className={s.ok} aria-hidden="true">✓</span>
           <h1>Falta só a confirmação</h1>

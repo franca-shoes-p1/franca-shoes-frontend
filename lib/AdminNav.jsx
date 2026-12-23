@@ -23,6 +23,7 @@ const ITENS = [
   { href: '/admin/oficina', t: '🛠️ Oficina' },
   { href: '/admin/praia', t: '🏖️ Praia' },
   { href: '/admin/ebooks', t: '📚 E-books' },
+  { href: '/admin/cursos', t: '🎓 Cursos (vendas)' },
   { href: '/admin/escola', t: '🌿 Escola' },
   { href: '/admin/central', t: '🗂️ Central de Projetos' },
   { href: '/admin/membros', t: '🙏 Membros' },

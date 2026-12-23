@@ -60,7 +60,7 @@ export default function Curso({ curso }) {
           <ol>
             <li>Coloque o e-book no carrinho e escolha o valor, a partir de {brl(curso.preco)}.</li>
             <li>Informe nome e e-mail e pague por PIX.</li>
-            <li>Envie o comprovante pelo WhatsApp e receba o e-book por e-mail.</li>
+            <li>Depois da confirmação do pagamento, receba o e-book por e-mail.</li>
           </ol>
           <p>Você pode desistir em até 7 dias e receber o valor de volta.</p>
           <div className={s.botoes}><button type="button" className={s.botao} onClick={comprar}>Comprar agora</button></div>
