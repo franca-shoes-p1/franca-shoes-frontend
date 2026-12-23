@@ -18,7 +18,7 @@ export default function Catalogo() {
   return (
     <Loja titulo="Cursos">
       <section className={s.abre}>
-        <h1>Cursos em e-book para a família</h1>
+        <h1>Cursos de ovinocultura em e-book</h1>
         <p>Escolha, leia a amostra grátis e pague por PIX. Você recebe o e-book por e-mail.</p>
       </section>
       <div className={s.filtros}>

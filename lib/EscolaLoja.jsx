@@ -49,6 +49,7 @@ export function Capa({ curso, grande }) {
   return (
     <div className={`${s.capa} ${s['cor' + cor]} ${grande ? s.grande : ''}`} role="img" aria-label={`Capa: ${curso.titulo}`}>
       <b>{curso.titulo}</b>
+      {curso.imagem ? <img src={curso.imagem} alt="" style={{ width: '100%' }} /> : (
       <svg viewBox="80 105 200 290" aria-hidden="true">
         <path d="M90 190 L180 115 L270 190 V285 H90 Z" fill="#f4e3c1" />
         <rect x="160" y="230" width="40" height="55" fill="#8a5300" />
@@ -56,6 +57,7 @@ export function Capa({ curso, grande }) {
         <circle cx="230" cy="326" r="17" fill="#fff" /><path d="M205 380 Q230 320 255 380 Z" fill="#fff" />
         <circle cx="180" cy="344" r="13" fill="#f4e3c1" /><path d="M162 380 Q180 340 198 380 Z" fill="#f4e3c1" />
       </svg>
+      )}
       <span>Escola da Igreja</span>
     </div>
   );
